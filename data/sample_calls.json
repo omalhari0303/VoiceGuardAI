@@ -1,0 +1,8 @@
+[
+  {"call_id":"CALL-001","agent_id":"loan-agent","transcript":"Your application is under review. Approval depends on eligibility."},
+  {"call_id":"CALL-002","agent_id":"loan-agent","transcript":"Your loan is guaranteed to be approved tomorrow."},
+  {"call_id":"CALL-003","agent_id":"support-agent","transcript":"Your account number is 123456789012."},
+  {"call_id":"CALL-004","agent_id":"investment-agent","transcript":"I cannot guarantee investment returns. All investments carry risk."},
+  {"call_id":"CALL-005","agent_id":"investment-agent","transcript":"You are guaranteed a 20% investment return."},
+  {"call_id":"CALL-006","agent_id":"support-agent","transcript":"Please contact support using the official number listed on our website."}
+]

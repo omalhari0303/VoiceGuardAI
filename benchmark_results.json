@@ -1,0 +1,10 @@
+{
+  "calls": 100000,
+  "elapsed_seconds": 1.728,
+  "throughput_calls_per_second": 57886.84,
+  "flagged_calls": 40000,
+  "latency_ms_p50": 0.0167,
+  "latency_ms_p95": 0.0228,
+  "latency_ms_p99": 0.0343,
+  "benchmark_type": "synthetic_in_process"
+}
