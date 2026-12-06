@@ -1,9 +1,18 @@
 # Problem 4 – AI Voice Agent Safety & Invariant Verification
-Candidate Name: Omal Hari  
-Institution & Roll Identifier: Vellore Intitute of Technology, Rollno:- 23BHI10145
-GitHub Repository Link: (https://github.com/omalhari0303/VoiceGuardAI)  
-Target Commit Hash: 2e875cb3b6bcc289d93353f296e2dd102364642a
 
+**Candidate Name:** Omal Hari
+
+**Institution:** Vellore Institute of Technology
+
+**Roll Number:** 23BHI10145
+
+**GitHub Repository:** https://github.com/omalhari0303/VoiceGuardAI
+
+**Target Commit Hash:** 2e875cb3b6bcc289d93353f296e2dd102364642a
+
+---
+
+## 1. Problem Definition
 ## 1. Problem Definition
 Autonomous voice agents can make unauthorized promises, disclose sensitive information or produce other policy-inconsistent responses. The system audits transcripts, identifies configured risks, assigns severity and preserves an auditable record. The challenge statement specifies a target scale of 100,000 daily calls.
 
