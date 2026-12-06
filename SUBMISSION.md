@@ -1,8 +1,8 @@
 # Problem 4 – AI Voice Agent Safety & Invariant Verification
-**Candidate Name:** [Your full name]  
-**Institution & Roll Identifier:** [College name | Roll number]  
-**GitHub Repository Link:** [Paste repository URL]  
-**Target Commit Hash:** [Paste exact commit SHA before submission]
+Candidate Name: Omal Hari  
+Institution & Roll Identifier: Vellore Intitute of Technology, Rollno:- 23BHI10145
+GitHub Repository Link: (https://github.com/omalhari0303/VoiceGuardAI)  
+Target Commit Hash: 2e875cb3b6bcc289d93353f296e2dd102364642a
 
 ## 1. Problem Definition
 Autonomous voice agents can make unauthorized promises, disclose sensitive information or produce other policy-inconsistent responses. The system audits transcripts, identifies configured risks, assigns severity and preserves an auditable record. The challenge statement specifies a target scale of 100,000 daily calls.
@@ -18,9 +18,33 @@ FastAPI exposes health, single-analysis, single-ingestion, batch-ingestion and m
 
 ## 5. Invariants, Concurrency and Edge Conditions
 Automated tests verify that an explicit loan-approval promise is flagged HIGH, a basic disclaimer is not flagged as that promise, likely account-number exposure is CRITICAL, a qualified safe example has no configured match, multiple findings are retained, and invalid API limits are rejected. Each API operation opens its own SQLite connection. SQLite is suitable for this single-node demonstration, not the final high-concurrency production store.
-
 ## 6. Empirical Benchmarks and Performance
-Run `python -m scripts.benchmark --calls 100000` and paste the actual measured throughput, p50/p95/p99 detector latency, elapsed time, machine CPU/RAM, OS and Python version here. The script measures synthetic in-process rule evaluation only; it excludes network, database, audio transcription and production infrastructure. No unmeasured performance claim is made.
+
+The detector was evaluated using a synthetic in-process benchmark with 100,000 transcript-analysis calls.
+
+### Benchmark Environment
+
+- Processor: 12th Gen Intel Core i7-12700H
+- RAM: 15.64 GB (approximately 16 GB)
+- Operating System: Windows
+- Python Version: 3.10.10
+- Execution Environment: Python virtual environment
+
+### Benchmark Results
+
+| Metric | Measured Result |
+|---|---:|
+| Total calls | 100,000 |
+| Execution time | 1.728 seconds |
+| Throughput | 57,886.84 calls/second |
+| Flagged calls | 40,000 |
+| P50 latency | 0.0167 ms |
+| P95 latency | 0.0228 ms |
+| P99 latency | 0.0343 ms |
+
+The benchmark demonstrates the performance of the deterministic rule-based detection engine under synthetic in-process execution.
+
+**Limitations:** These measurements exclude network communication, database operations, audio transcription, concurrent API requests and production infrastructure overhead. Therefore, the measured throughput should not be interpreted as end-to-end production capacity. Further load testing is required to validate deployment scalability.
 
 ## 7. Trade-Offs and Scalability Limits
 Regex rules are fast, deterministic and explainable but cannot reliably understand all context, paraphrases, sarcasm or multi-turn meaning. SQLite simplifies local execution but limits write concurrency. At 10x scale, introduce a durable message queue, horizontally scaled stateless workers, PostgreSQL partitioning, bounded batch sizes, backpressure, centralized metrics and a validated semantic classifier with human review. End-to-end capacity must be load-tested.
